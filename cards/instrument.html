@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-default-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRX LAB — UI Style Reference 01 — Tactical Instrument</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('theme');
+      root.dataset.theme = requested === 'light' || requested === 'dark' ? requested : root.dataset.defaultTheme;
+    })();
+  </script>
+  <style>
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg: #09090B;
+      --surface: #121215;
+      --line: #27272A;
+      --line-strong: rgba(244, 244, 245, 0.22);
+      --ink: #F4F4F5;
+      --ink-2: #A1A1AA;
+      --ink-3: #71717A;
+      --accent: #FF4500;
+      --accent-text: #FF6B35;
+      --on-accent: #09090B;
+    }
+    html[data-theme="light"] {
+      --bg: #F4F4F5;
+      --surface: rgba(9, 9, 11, 0.035);
+      --line: rgba(9, 9, 11, 0.16);
+      --line-strong: #27272A;
+      --ink: #09090B;
+      --ink-2: rgba(9, 9, 11, 0.68);
+      --ink-3: rgba(9, 9, 11, 0.54);
+      --accent: #FF4500;
+      --accent-text: var(--ink);
+      --on-accent: #09090B;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .card { width: 100%; min-width: 1180px; max-width: 1440px; margin: 0 auto; padding: 34px 56px 26px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+    .topline-id { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .led { display: inline-block; width: 7px; height: 7px; background: var(--ink); }
+    .sep { color: var(--ink-3); }
+    .topline-strong { color: var(--ink); }
+    .theme-switch { display: inline-flex; align-items: center; gap: 0; padding: 2px; border: 1px solid var(--line); background: var(--bg); }
+    .theme-toggle { appearance: none; border: 0; background: transparent; color: var(--ink-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.2; padding: 10px 12px; cursor: pointer; }
+    .theme-toggle[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.75fr); gap: 56px; padding: 46px 0 40px; align-items: stretch; }
+    .kicker { display: flex; align-items: center; gap: 11px; margin-bottom: 22px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; line-height: 1.2; text-transform: uppercase; color: var(--ink-2); }
+    .kicker-rule { display: inline-block; width: 30px; height: 1px; background: var(--ink); }
+    .kicker-index { color: var(--ink); }
+    h1 { margin: 0; font-family: var(--font-sans); font-size: 88px; font-weight: 800; line-height: 0.93; letter-spacing: -0.058em; }
+    .lede { max-width: 640px; margin: 26px 0 0; padding: 0; color: var(--ink-2); font-size: 18px; line-height: 1.52; letter-spacing: -0.006em; }
+    .normative { margin: 16px 0 0; color: var(--ink-2); font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0.01em; }
+    .normative a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+    .hero-meta { display: flex; flex-wrap: wrap; margin-top: 30px; border-top: 1px solid var(--line); }
+    .meta-item { display: flex; flex-direction: column; gap: 7px; margin-right: 24px; padding: 13px 24px 0 0; border-right: 1px solid var(--line); }
+    .meta-item:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
+    .meta-label { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; color: var(--ink-2); }
+    .meta-value { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.3; text-transform: uppercase; color: var(--ink); }
+    .hero-panel { display: flex; flex-direction: column; gap: 12px; min-height: 406px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); }
+    .panel-edge { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.35; text-transform: uppercase; color: var(--ink-2); }
+    .mark-tile { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 300px; border: 1px solid #27272A; background: #09090B; --mark-rays: #F4F4F5; --mark-core: #FF4500; }
+    .hero-mark { display: block; width: 218px; height: 218px; }
+    .section { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .section-index { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; color: var(--ink-2); }
+    h2 { margin: 0; font-family: var(--font-sans); font-size: 20px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; }
+    .section-note { margin-left: auto; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.3; text-align: right; text-transform: uppercase; color: var(--ink-2); }
+    .swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 9px; }
+    .swatch { min-width: 0; border: 1px solid var(--line); background: var(--surface); }
+    .swatch-color { height: 74px; border-bottom: 1px solid var(--line); }
+    .swatch-meta { display: flex; flex-direction: column; gap: 4px; padding: 9px 9px 10px; }
+    .swatch-name { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
+    .swatch-hex { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.3; color: var(--ink-2); }
+    .swatch-use { font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .type-card { display: flex; flex-direction: column; min-height: 252px; padding: 17px 20px 15px; border: 1px solid var(--line); background: var(--surface); }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 11px; margin-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .card-head h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+    .card-head span { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.3; text-align: right; text-transform: uppercase; color: var(--ink-2); }
+    .card-head.type-head span { letter-spacing: 0.1em; }
+    .sans-sample { font-family: var(--font-sans); font-size: 58px; font-weight: 800; line-height: 0.93; letter-spacing: -0.058em; color: var(--ink); }
+    .mono-sample { font-family: var(--font-mono); font-size: 29px; font-weight: 500; line-height: 1.24; letter-spacing: -0.025em; color: var(--ink); }
+    .mono-sample .accent { color: var(--accent); }
+    .type-note { max-width: 560px; margin: 17px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+    .type-scale { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 15px; }
+    .type-scale span { padding: 5px 8px; border: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; text-transform: uppercase; color: var(--ink-2); }
+    .grammar-grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 16px; }
+    .grammar-card { display: flex; flex-direction: column; min-width: 0; padding: 16px 18px 14px; border: 1px solid var(--line); background: var(--surface); }
+    .state-row { display: grid; grid-template-columns: 18px 82px minmax(0, 1fr); align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-family: var(--font-mono); line-height: 1.3; }
+    .state-row:last-of-type { border-bottom: 0; }
+    .state-name { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
+    .state-desc { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; line-height: 1.4; text-align: right; color: var(--ink-2); }
+    .glyph { position: relative; display: inline-block; width: 10px; height: 10px; border: 1px solid var(--ink); transform: rotate(45deg); flex: none; }
+    .state.running .glyph { background: transparent; border-color: var(--accent); }
+    .state.running .glyph::before { content: ""; position: absolute; inset: 0; background: var(--accent); clip-path: inset(0 50% 0 0); }
+    .state.verified .glyph { background: var(--ink); border-color: var(--ink); }
+    .state.blocked .glyph::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 1px; background: var(--ink); transform: translate(-50%, -50%) rotate(-45deg); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 15px; }
+    .btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 13px; font-weight: 600; line-height: 1.1; white-space: nowrap; cursor: default; }
+    .btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    .btn[disabled] { opacity: 1; }
+    .field-label { display: block; margin-bottom: 7px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; color: var(--ink-2); }
+    .input-shell { display: flex; align-items: center; gap: 7px; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--bg); }
+    .input-prompt { font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--ink-2); }
+    .input { width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; }
+    .card-note { margin: auto 0 0; padding-top: 13px; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+    .data-row { display: grid; grid-template-columns: 1.02fr 0.8fr 1.1fr 0.7fr 1.2fr; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.01em; line-height: 1.35; }
+    .data-row.data-head { padding-top: 12px; color: var(--ink-2); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .data-row:last-of-type { border-bottom: 0; }
+    .data-row .state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+    .data-row .glyph { width: 9px; height: 9px; }
+    .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .principle { margin-right: 18px; padding: 15px 18px 17px 0; border-right: 1px solid var(--line); }
+    .principle:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
+    .p-index { display: block; margin-bottom: 11px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; color: var(--ink-2); }
+    .principle h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+    .principle p { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+    .footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 28px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--ink-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.5; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="krx-mark" viewBox="0 0 120 120">
+      <polygon points="60,51 69,60 60,69 51,60" fill="var(--mark-core, #FF4500)"/>
+      <g transform="rotate(-45 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="var(--mark-rays, currentColor)"/></g>
+      <g transform="rotate(45 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="var(--mark-rays, currentColor)"/></g>
+      <g transform="rotate(135 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="var(--mark-rays, currentColor)"/></g>
+      <g transform="rotate(225 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="var(--mark-rays, currentColor)"/></g>
+    </symbol>
+  </svg>
+
+  <main class="card">
+    <header class="topline">
+      <div class="topline-id"><span class="led"></span>KRX LAB <span class="sep">/</span> UI STYLE <span class="sep">/</span> <span class="topline-strong">01</span></div>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button class="theme-toggle" type="button" data-theme-toggle="light" aria-pressed="false">LIGHT</button>
+        <button class="theme-toggle" type="button" data-theme-toggle="dark" aria-pressed="true">DARK</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker"><span class="kicker-index">01</span><span class="kicker-rule"></span><span>Tactical Instrument</span></div>
+        <h1>Calm precision<br>for agentic<br>engineering.</h1>
+        <p class="lede">The operating language for every KRX LAB surface — applications, interfaces and sites. Machine output speaks in mono; human intent stays in sans. Orange marks live work and required action.</p>
+        <p class="normative">Normative contract: <a href="../KRX-UI-STYLE.md">KRX-UI-STYLE.md</a> · every KRX LAB application, interface and site · 12 px type floor</p>
+        <div class="hero-meta">
+          <div class="meta-item"><span class="meta-label">Operator</span><span class="meta-value">Kraionix</span></div>
+          <div class="meta-item"><span class="meta-label">Default</span><span class="meta-value">Dark / Operations</span></div>
+          <div class="meta-item"><span class="meta-label">Alternate</span><span class="meta-value">Light / Manual</span></div>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="KRX LAB mark on a dark tile">
+        <div class="panel-edge"><span>Mark / fixed geometry</span><span>Optical convergence</span></div>
+        <div class="mark-tile">
+          <svg class="hero-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#krx-mark"/></svg>
+        </div>
+        <div class="panel-edge"><span>ViewBox 120 × 120</span><span>Four rays / one core</span></div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="section-index">01</span><h2>Palette</h2><span class="section-note">Eight tokens / no additions</span></div>
+      <div class="swatches">
+        <article class="swatch"><div class="swatch-color" style="background:#09090B"></div><div class="swatch-meta"><span class="swatch-name">canvas</span><span class="swatch-hex">#09090B</span><span class="swatch-use">Outer field</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#121215"></div><div class="swatch-meta"><span class="swatch-name">surface</span><span class="swatch-hex">#121215</span><span class="swatch-use">Panels</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#27272A"></div><div class="swatch-meta"><span class="swatch-name">border</span><span class="swatch-hex">#27272A</span><span class="swatch-use">Hairlines</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#F4F4F5"></div><div class="swatch-meta"><span class="swatch-name">text.primary</span><span class="swatch-hex">#F4F4F5</span><span class="swatch-use">Primary ink</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#A1A1AA"></div><div class="swatch-meta"><span class="swatch-name">text.secondary</span><span class="swatch-hex">#A1A1AA</span><span class="swatch-use">Secondary ink</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#71717A"></div><div class="swatch-meta"><span class="swatch-name">text.muted</span><span class="swatch-hex">#71717A</span><span class="swatch-use">Decorative ink</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#FF4500"></div><div class="swatch-meta"><span class="swatch-name">accent</span><span class="swatch-hex">#FF4500</span><span class="swatch-use">Live / action</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:#FF6B35"></div><div class="swatch-meta"><span class="swatch-name">accent.text</span><span class="swatch-hex">#FF6B35</span><span class="swatch-use">Small text on dark</span></div></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="section-index">02</span><h2>Type system</h2><span class="section-note">Human in sans / machine in mono</span></div>
+      <div class="type-grid">
+        <article class="type-card">
+          <div class="card-head type-head"><h3>Human voice</h3><span>Inter / 800</span></div>
+          <div class="sans-sample">Intent is<br>the interface.</div>
+          <p class="type-note">Headlines carry conviction; labels stay quiet. Inter keeps the interface legible without competing with the mark.</p>
+          <div class="type-scale"><span>Display 800</span><span>Body 400–600</span><span>Min 12 px</span></div>
+        </article>
+        <article class="type-card">
+          <div class="card-head type-head"><h3>Machine voice</h3><span>JetBrains Mono / 500</span></div>
+          <div class="mono-sample">agent:build<br>run 4f2a<br>stage: <span class="accent">compiling</span></div>
+          <p class="type-note">IDs, paths, commands, logs and measurements live here. Monospace is a material, not a costume.</p>
+          <div class="type-scale"><span>Data 500</span><span>Labels 600</span><span>Min 12 px</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="section-index">03</span><h2>UI grammar</h2><span class="section-note">Specimens — not a product screen</span></div>
+      <div class="grammar-grid">
+        <article class="grammar-card">
+          <div class="card-head"><h3>State markers</h3><span>Four states</span></div>
+          <div class="state-row state queued"><span class="glyph"></span><span class="state-name">QUEUED</span><span class="state-desc">waiting for a runner</span></div>
+          <div class="state-row state running"><span class="glyph"></span><span class="state-name">RUNNING</span><span class="state-desc">agent is executing</span></div>
+          <div class="state-row state verified"><span class="glyph"></span><span class="state-name">VERIFIED</span><span class="state-desc">checks passed</span></div>
+          <div class="state-row state blocked"><span class="glyph"></span><span class="state-name">BLOCKED</span><span class="state-desc">human decision required</span></div>
+          <p class="card-note">Running is the half-filled diamond. Shape and label carry the state; orange only accelerates the read.</p>
+        </article>
+        <article class="grammar-card">
+          <div class="card-head"><h3>Controls</h3><span>Primary / ghost</span></div>
+          <div class="button-row"><button class="btn btn-primary" type="button">Approve merge</button><button class="btn" type="button">View evidence</button></div>
+          <label class="field-label" for="run-filter">Filter runs</label>
+          <div class="input-shell"><span class="input-prompt">&gt;</span><input id="run-filter" class="input" type="text" value="stage:running" readonly></div>
+          <p class="card-note">One solid orange action per view; an open gate owns it. Secondary action is a hairline, not a second colour.</p>
+        </article>
+        <article class="grammar-card">
+          <div class="card-head"><h3>Data row</h3><span>Table / dense</span></div>
+          <div class="data-row data-head"><span>RUN</span><span>AGENT</span><span>STAGE</span><span>ELAPSED</span><span>STATE</span></div>
+          <div class="data-row"><span>4f2a-91</span><span>build</span><span>compiling</span><span>02:14</span><span class="state running"><span class="glyph"></span>RUNNING</span></div>
+          <div class="data-row"><span>4f2a-8c</span><span>verify</span><span>checks 3/3</span><span>00:48</span><span class="state verified"><span class="glyph"></span>VERIFIED</span></div>
+          <p class="card-note">Hairlines, tabular numerals, no zebra stripes, no shadows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="section-index">04</span><h2>Operating principles</h2><span class="section-note">Four rules that keep the instrument honest</span></div>
+      <div class="principles">
+        <div class="principle"><span class="p-index">01</span><h3>Dense, not cramped.</h3><p>An 8 px rhythm and 14 px base; 12 px is the absolute floor for any visible text. Density earns trust only when it stays legible.</p></div>
+        <div class="principle"><span class="p-index">02</span><h3>Human in sans. Machine in mono.</h3><p>Inter carries intent and decisions. JetBrains Mono carries IDs, logs, commands and measured values.</p></div>
+        <div class="principle"><span class="p-index">03</span><h3>One signal colour.</h3><p>Orange marks live work, attention and the primary action. One solid orange action per view; everything else is ink or a hairline.</p></div>
+        <div class="principle"><span class="p-index">04</span><h3>No decoration without data.</h3><p>Every marker, rule and number points to a real state, artifact or gate. If it reads as telemetry, it has to be telemetry.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>KRX LAB / UI Style Reference 01 / Tactical Instrument</span>
+      <span>Dark = operations · Light = manual · 12 px type floor</span>
+    </footer>
+  </main>
+  <script src="theme.js"></script>
+</body>
+</html>

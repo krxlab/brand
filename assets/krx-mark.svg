@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="256" height="256" fill="none">
+  <polygon points="60,51 69,60 60,69 51,60" fill="#FF4500"/>
+  <g transform="rotate(-45 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="#F4F4F5"/></g>
+  <g transform="rotate(45 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="#F4F4F5"/></g>
+  <g transform="rotate(135 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="#F4F4F5"/></g>
+  <g transform="rotate(225 60 60)"><polygon points="12,51 38,51 45,60 38,69 12,69" fill="#F4F4F5"/></g>
+</svg>
